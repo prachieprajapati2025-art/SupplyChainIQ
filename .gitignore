@@ -183,3 +183,4 @@ cython_debug/
 .cursorindexingignore
 *.sqlite
 *.sqlite3
+Microsoft/Windows/PowerShell/ModuleAnalysisCache
