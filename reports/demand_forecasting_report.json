@@ -1,0 +1,231 @@
+{
+  "disclaimer": "SYNTHETIC_DATA_PROOF_OF_CONCEPT: Trained and evaluated on simulated SupplyChainIQ DemandHistory records. Metrics demonstrate leak-free recursive quantile forecasting on synthetic data\u2014not real-world demand accuracy.",
+  "random_seed": 42,
+  "series_count": 400,
+  "train_rows": 2400,
+  "holdout_observations": 2400,
+  "cutoff_date": "2026-07-01",
+  "train_periods": [
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01"
+  ],
+  "holdout_periods": [
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
+  ],
+  "model_comparison": {
+    "naive_last_value": {
+      "model_name": "Naive (Last Value)",
+      "observations": 2400,
+      "mae": 818.2787,
+      "rmse": 1155.6816,
+      "wape_pct": 20.7843,
+      "smape_pct": 21.1981,
+      "mape_pct": 20.6779
+    },
+    "seasonal_naive": {
+      "model_name": "Seasonal Naive (t-12m)",
+      "observations": 2400,
+      "mae": 480.2921,
+      "rmse": 688.5955,
+      "wape_pct": 12.1994,
+      "smape_pct": 12.4084,
+      "mape_pct": 12.0391
+    },
+    "hgbr_p50": {
+      "model_name": "HistGradientBoosting (P50)",
+      "observations": 2400,
+      "mae": 445.5945,
+      "rmse": 634.8378,
+      "wape_pct": 11.3181,
+      "smape_pct": 11.483,
+      "mape_pct": 11.2947
+    },
+    "xgb_p50": {
+      "model_name": "XGBoost Quantile (P50)",
+      "observations": 2400,
+      "mae": 452.0152,
+      "rmse": 664.6838,
+      "wape_pct": 11.4812,
+      "smape_pct": 11.3095,
+      "mape_pct": 11.1083
+    }
+  },
+  "baseline_comparison_summary": {
+    "improves_over_naive_wape": true,
+    "improves_over_naive_mae": true,
+    "wape_diff_vs_naive": -9.3031,
+    "improves_over_seasonal_naive_wape": true,
+    "improves_over_seasonal_naive_mae": true,
+    "wape_diff_vs_seasonal_naive": -0.7182
+  },
+  "quantile_evaluation": {
+    "pinball_loss_p10": 90.825,
+    "pinball_loss_p50": 226.0076,
+    "pinball_loss_p90": 125.0626,
+    "interval_coverage_80_pct": 79.0,
+    "mean_interval_width": 1367.81,
+    "crossing_audit": {
+      "raw_crossing_count": 1,
+      "total_predictions": 2400,
+      "raw_crossing_rate_pct": 0.0417,
+      "post_processing": "Clipped at 0.0 and sorted row-wise via numpy.sort to guarantee 0 <= P10 <= P50 <= P90.",
+      "quantile_ordering_verified_post": true
+    }
+  },
+  "horizon_breakdown": [
+    {
+      "horizon_month": 1,
+      "period_date": "2026-07-01",
+      "observations": 400,
+      "xgb_p50_mae": 375.38,
+      "xgb_p50_rmse": 564.4263,
+      "xgb_p50_wape_pct": 9.8988,
+      "seasonal_naive_wape_pct": 11.8354,
+      "coverage_80_pct": 84.25,
+      "mean_interval_width": 1339.23
+    },
+    {
+      "horizon_month": 2,
+      "period_date": "2026-08-01",
+      "observations": 400,
+      "xgb_p50_mae": 387.3195,
+      "xgb_p50_rmse": 542.037,
+      "xgb_p50_wape_pct": 10.1525,
+      "seasonal_naive_wape_pct": 10.7399,
+      "coverage_80_pct": 87.5,
+      "mean_interval_width": 1332.43
+    },
+    {
+      "horizon_month": 3,
+      "period_date": "2026-09-01",
+      "observations": 400,
+      "xgb_p50_mae": 447.3386,
+      "xgb_p50_rmse": 666.4475,
+      "xgb_p50_wape_pct": 11.558,
+      "seasonal_naive_wape_pct": 11.5823,
+      "coverage_80_pct": 79.5,
+      "mean_interval_width": 1335.32
+    },
+    {
+      "horizon_month": 4,
+      "period_date": "2026-10-01",
+      "observations": 400,
+      "xgb_p50_mae": 471.8734,
+      "xgb_p50_rmse": 690.456,
+      "xgb_p50_wape_pct": 12.1656,
+      "seasonal_naive_wape_pct": 10.5316,
+      "coverage_80_pct": 76.5,
+      "mean_interval_width": 1332.48
+    },
+    {
+      "horizon_month": 5,
+      "period_date": "2026-11-01",
+      "observations": 400,
+      "xgb_p50_mae": 574.9541,
+      "xgb_p50_rmse": 827.3103,
+      "xgb_p50_wape_pct": 13.4385,
+      "seasonal_naive_wape_pct": 16.1417,
+      "coverage_80_pct": 68.75,
+      "mean_interval_width": 1503.87
+    },
+    {
+      "horizon_month": 6,
+      "period_date": "2026-12-01",
+      "observations": 400,
+      "xgb_p50_mae": 455.2256,
+      "xgb_p50_rmse": 658.12,
+      "xgb_p50_wape_pct": 11.4168,
+      "seasonal_naive_wape_pct": 11.9333,
+      "coverage_80_pct": 77.5,
+      "mean_interval_width": 1363.55
+    }
+  ],
+  "sample_forecasts": [
+    {
+      "sku": "SIM-SKU-001",
+      "region": "APAC",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 4518,
+      "p10": 4055.27,
+      "p50": 4597.67,
+      "p90": 5340.17,
+      "seasonal_naive_pred": 4818.0
+    },
+    {
+      "sku": "SIM-SKU-001",
+      "region": "EMEA",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 3882,
+      "p10": 3873.59,
+      "p50": 4406.92,
+      "p90": 5169.74,
+      "seasonal_naive_pred": 4477.0
+    },
+    {
+      "sku": "SIM-SKU-001",
+      "region": "LATAM",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 1962,
+      "p10": 1681.32,
+      "p50": 2007.43,
+      "p90": 2555.79,
+      "seasonal_naive_pred": 1693.0
+    },
+    {
+      "sku": "SIM-SKU-001",
+      "region": "NAM",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 3707,
+      "p10": 3348.97,
+      "p50": 3835.93,
+      "p90": 4843.87,
+      "seasonal_naive_pred": 3718.0
+    },
+    {
+      "sku": "SIM-SKU-002",
+      "region": "APAC",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 5972,
+      "p10": 5187.22,
+      "p50": 6231.34,
+      "p90": 7215.56,
+      "seasonal_naive_pred": 6034.0
+    },
+    {
+      "sku": "SIM-SKU-002",
+      "region": "EMEA",
+      "period_date": "2026-07-01",
+      "horizon_month": 1,
+      "actual_demand_units": 4638,
+      "p10": 4363.42,
+      "p50": 5040.05,
+      "p90": 6021.07,
+      "seasonal_naive_pred": 4858.0
+    }
+  ],
+  "artifact_paths": {
+    "xgb_p10": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\artifacts\\models\\demand\\xgb_p10.joblib",
+    "xgb_p50": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\artifacts\\models\\demand\\xgb_p50.joblib",
+    "xgb_p90": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\artifacts\\models\\demand\\xgb_p90.joblib",
+    "hgbr_p50": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\artifacts\\models\\demand\\hgbr_p50.joblib",
+    "metadata": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\artifacts\\models\\demand\\model_metadata.json"
+  },
+  "report_paths": {
+    "json": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\reports\\demand_forecasting_report.json",
+    "markdown": "C:\\Users\\praja\\OneDrive\\Pictures\\Dokumen\\SupplyChainIQ\\reports\\demand_forecasting_report.md"
+  }
+}

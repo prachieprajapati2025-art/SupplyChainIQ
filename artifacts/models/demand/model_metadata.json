@@ -1,0 +1,53 @@
+{
+  "disclaimer": "SYNTHETIC_DATA_PROOF_OF_CONCEPT: Trained and evaluated on simulated SupplyChainIQ DemandHistory records. Metrics demonstrate leak-free recursive quantile forecasting on synthetic data\u2014not real-world demand accuracy.",
+  "random_seed": 42,
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "rolling_3m_mean",
+    "rolling_6m_mean",
+    "rolling_3m_std",
+    "time_index",
+    "month",
+    "quarter",
+    "month_sin",
+    "month_cos",
+    "is_promotional_period",
+    "unit_selling_price",
+    "standard_unit_cost",
+    "material_id",
+    "region",
+    "material_category",
+    "criticality_tier"
+  ],
+  "forbidden_columns": [
+    "actual_demand_units",
+    "forecast_baseline_units",
+    "id",
+    "period_date"
+  ],
+  "cutoff_date": "2026-07-01",
+  "holdout_months": 6,
+  "lag_warmup_months": 12,
+  "train_periods": [
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01"
+  ],
+  "holdout_periods": [
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
+  ],
+  "recursive_feedback_path": "Predicted P50 shared across P10, P50, and P90.",
+  "quantile_post_processing": "Clipped at 0.0 and sorted row-wise via numpy.sort to guarantee 0 <= P10 <= P50 <= P90."
+}
