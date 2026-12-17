@@ -19,6 +19,12 @@ from src.models.demand_features import load_demand_panel
 from src.models.demand_forecasting import recursive_quantile_forecast
 from src.simulation.disruption import simulate_disruption
 from src.utils.config import PROJECT_ROOT
+from src.data.seeder import seed_default_database
+
+@st.cache_resource
+def initialize_database():
+    """Initialize and seed the database if it is empty."""
+    seed_default_database()
 
 
 @st.cache_resource
@@ -28,6 +34,7 @@ def get_engine():
 
 @st.cache_resource
 def get_session_factory():
+    initialize_database()
     return create_session_factory(get_engine())
 
 
